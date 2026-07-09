@@ -4,6 +4,7 @@ import os
 app = Flask(__name__)
 app.secret_key = 'your-secret-key-here'  # В реальном проекте используйте переменные окружения
 
+# коммент
 # Товары (имитация базы данных)
 products = [
     {
