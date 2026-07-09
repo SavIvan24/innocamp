@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Каталог товаров</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for product in products %}
+    <div class="col">
+        <div class="card h-100">
+            <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text text-truncate">{{ product.description }}</p>
+                <p class="fw-bold mt-auto">Цена: {{ product.price }} ₽</p>
+                <a href="{{ url_for('product', product_id=product.id) }}" class="btn btn-outline-primary">Подробнее</a>
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-success mt-2">Добавить в корзину</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
